@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Org {
+  id            String @id @default(uuid())
+  name          String
+  email         String @unique
+  password_hash String
+  whatsapp      String
+  cep           String
+  address       String
+  city          String
+  state         String
+  latitude      Float?
+  longitude     Float?
+
+  created_at DateTime @default(now())
+
+  pets Pet[]
+
+  @@map("orgs")
+}
+
+model Pet {
+  id                 String  @id @default(uuid())
+  name               String
+  about              String?
+  age                String
+  size               String
+  energy             String
+  level_independence String
+
+  requirements String[] @default([])
+
+  org_id String
+  org    Org    @relation(fields: [org_id], references: [id])
+
+  photos PetPhoto[]
+
+  @@map("pets")
+}
+
+model PetPhoto {
+  id     String @id @default(uuid())
+  url    String
+  pet_id String
+  pet    Pet    @relation(fields: [pet_id], references: [id])
+
+  @@map("pets_photos")
+}
